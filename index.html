@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Geraldlands</title>
+<meta name="claude:search" content="A satirical tourism and immigration website for a fictional island nation ruled by a self-obsessed founder, split into pages for the nation, founder, daily life, his owls, the national faith and an application. Visitors scroll through an animated day in paradise, try a paycheck calculator and citizen number generator, meet the owls and fill in a lifetime citizenship form. Royal blue, white and crimson with a modern dystopian look, like a parody of a luxury resort or state propaganda site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#060c1e);--ink:light-dark(#0b1533,#eef2ff);--soft:light-dark(#4f5b7a,#a7b2d1);--blue:#1446c8;--deep:#0a2a80;--red:#d4002f;--tint:light-dark(#eaf0ff,#0d1838);--line:light-dark(#dbe3fa,#1f2d57);--card:light-dark(#fff,#0b1430);--gold:#f2c94c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,48px)}h3{font-size:20px;line-height:1.2}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:80px 0}html{scroll-padding-top:72px}
+.lede{font-size:19px;color:var(--soft);max-width:62ch}
+button,.btn{font:600 16px "Inter Tight",sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fine{font-size:13px;color:var(--soft)}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff}
+nav .w{display:flex;align-items:center;gap:14px;min-height:64px}
+.crest{display:flex;align-items:center;gap:10px;font:700 14px Unbounded,sans-serif;color:#fff;text-decoration:none;white-space:nowrap;min-width:0}
+.crest svg{flex:none}.crest span{overflow:hidden;text-overflow:ellipsis}
+nav .links{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav .links a{color:#fff;text-decoration:none;padding:9px 10px;font-size:14px;white-space:nowrap;opacity:.85;border-radius:999px}
+nav .links a.cur{opacity:1;background:rgba(255,255,255,.14)}
+nav .links a.go{background:var(--red);opacity:1;margin-left:6px;padding:9px 16px}
+#music{min-height:38px;width:38px;padding:0;justify-content:center;background:rgba(255,255,255,.14);font-size:15px;margin-left:6px}
+.lsw{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px;flex:none;margin-left:6px}
+.lsw button{min-height:32px;padding:0 10px;font-size:13px;background:transparent;color:#fff;border-radius:999px}
+.lsw button[aria-pressed=true]{background:#fff;color:#0a2a80}
+#burger{display:none;margin-left:auto;flex:none;background:rgba(255,255,255,.14);min-height:44px;width:48px;padding:0;justify-content:center}
+#burger span,#burger span::before,#burger span::after{display:block;width:20px;height:2px;background:#fff;position:relative;transition:transform .25s}
+#burger span::before,#burger span::after{content:"";position:absolute;left:0}#burger span::before{top:-6px}#burger span::after{top:6px}
+nav.open #burger span{background:transparent}nav.open #burger span::before{transform:translateY(6px) rotate(45deg)}nav.open #burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.mrow{display:contents}
+.mrow>*{order:2}nav .links a.go{order:3}
+@media(max-width:1200px){#burger{display:inline-flex}nav .links{display:none;position:absolute;left:0;right:0;top:64px;background:var(--deep);flex-direction:column;align-items:stretch;padding:8px 16px 18px;margin:0;box-shadow:0 18px 30px rgba(0,0,0,.25);max-height:calc(100vh - 64px);overflow-y:auto}nav.open .links{display:flex}nav .links a{font-size:17px;padding:13px 16px;min-height:48px}nav .links a.go{margin:8px 0 0;text-align:center;justify-content:center}.mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:4px 0 12px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.15)}#music{width:auto;padding:0 16px;margin:0}#music::after{content:" Anthem"}.lsw{margin:0}}
+@media(max-width:480px){.crest{font-size:11px;gap:8px}.crest svg{width:30px;height:30px}}
+</style>
+<nav><div class="w">
+  <a class="crest" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M10 14 L13 7 L17 12 M30 14 L27 7 L23 12" fill="#fff" stroke="#1446c8" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="20" cy="23" rx="11" ry="12" fill="#e9eefc"/><circle cx="15.5" cy="19" r="4.6" fill="#fff" stroke="#1446c8" stroke-width="1.4"/><circle cx="24.5" cy="19" r="4.6" fill="#fff" stroke="#1446c8" stroke-width="1.4"/><circle cx="16" cy="19.5" r="2" fill="#0b1533"/><circle cx="24" cy="19.5" r="2" fill="#0b1533"/><path d="M18.5 23.5 L20 26 L21.5 23.5Z" fill="#f2c94c"/><path d="M15 29 q5 3 10 0" stroke="#d4002f" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Ģjßaëīŕŕaľłlleðdeáællańdės</span></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+  <div class="links" id="links">
+    <div class="mrow"><div class="lsw" role="group" aria-label="Site language"><button id="lcan" aria-pressed="true">Canadian</button><button id="lger" aria-pressed="false" title="Ģjßaëīŕŕaľłlleðdeáæå">Ģjßaë</button></div><button id="music" aria-pressed="false" aria-label="Play anthem">♪</button></div>
+    <a href="#home">Home</a><a href="#nation">Nation</a><a href="#founder">Founder</a><a href="#life">Life</a><a href="#bettys">Bettys</a><a href="#faith">Faith</a><a href="#language">Language</a><a href="#faq">FAQ</a><a class="go" href="#join">Join us</a>
+  </div>
+</div></nav>
+<audio id="bgm" src="song.mp3" loop preload="none"></audio>
+
+<style>
+#gate{position:fixed;inset:0;z-index:100;background:#03081a;color:#c9d3ee;display:flex;align-items:center;justify-content:center;padding:20px}
+#gate.gone{display:none}
+#gate .box{max-width:640px;width:100%;background:#0b1638;border-radius:24px;padding:28px;max-height:92vh;display:flex;flex-direction:column}
+#gate h2{font-size:24px;color:#fff;margin-bottom:8px}
+#gate .legal{font-size:7px;line-height:1.25;color:#7d89ad;overflow-y:auto;flex:1;min-height:140px;max-height:44vh;text-align:justify;letter-spacing:-.1px;margin:12px 0 18px;padding-right:6px}
+#gate .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#gate .no{background:transparent;color:#7d89ad;font-size:13px;min-height:44px;padding:0 10px;text-decoration:underline}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="box">
+    <h2 id="gateT">Before you enter</h2>
+    <p style="margin:0;font-size:15px">Please review and accept the Dominion's Visitor Data Notice to continue.</p>
+    <div class="legal" id="legal" tabindex="0"></div>
+    <div class="row"><button id="enter">Accept all and enter</button><button class="no" id="nope">Decline</button></div>
+    <p id="nomsg" style="font-size:13px;margin:10px 0 0;min-height:18px;color:#9fc0ff"></p>
+  </div>
+</div>
+
+<style>
+#wipe{position:fixed;inset:0;z-index:90;background:var(--blue);display:flex;align-items:center;justify-content:center;transform:translateX(-101%);pointer-events:none}
+#wipe svg{width:96px;height:96px}
+#wipe.in{animation:wipeIn .32s ease-in forwards}#wipe.out{animation:wipeOut .36s ease-out forwards}
+@keyframes wipeIn{from{transform:translateX(-101%)}to{transform:translateX(0)}}
+@keyframes wipeOut{from{transform:translateX(0)}to{transform:translateX(101%)}}
+.page.on{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+<div id="wipe" aria-hidden="true"></div>
+
+<style>
+.peek{position:fixed;z-index:25;width:74px;pointer-events:none;animation:peek 9s ease-in-out infinite}
+.peek svg{display:block;width:100%;height:auto}
+.p1{left:-8px;bottom:-26px}.p2{right:-26px;top:40%;width:66px;animation-delay:-3s;animation-name:peekR}.p3{right:30px;bottom:-30px;width:60px;animation-delay:-6s}
+@keyframes peek{0%,30%,100%{transform:translateY(60%)}40%,70%{transform:translateY(0)}}
+@keyframes peekR{0%,30%,100%{transform:translateX(60%) rotate(-90deg)}40%,70%{transform:translateX(0) rotate(-90deg)}}
+@media(max-width:600px){.peek{width:52px}.p2{width:46px}.p3{display:none}}
+</style>
+<div class="peek p1" id="pk1" aria-hidden="true"></div>
+<div class="peek p2" id="pk2" aria-hidden="true"></div>
+<div class="peek p3" id="pk3" aria-hidden="true"></div>
+
+<style>
+.tick{background:#03081a;color:#9fc0ff;overflow:hidden;white-space:nowrap;font:600 15px "Inter Tight";padding:11px 0}
+.tick div{display:inline-block;padding-left:100%;animation:mq 60s linear infinite}
+.tick b{color:#ff8fa5}
+@keyframes mq{to{transform:translateX(-100%)}}
+</style>
+<div class="tick" aria-label="National announcements"><div>Today's happiness index: 100%, as required &nbsp;•&nbsp; New Gerald statue unveiled in Sector 9, bringing the national total to 3,917 &nbsp;•&nbsp; <b>Daily reminder: we do not like Bryan. We do not like Pôp Pápí. We do not like dogs. All three come from the devil.</b> &nbsp;•&nbsp; Joy Dose™ clinics open at 6:00 &nbsp;•&nbsp; Weather: always perfect, per Ordinance 4 &nbsp;•&nbsp; Ġrráńd Pâppí's birthday is around December 30th. It depends &nbsp;•&nbsp; Citizen #2207 promoted to Status Tier 3. Congratulations, #2207 &nbsp;•&nbsp; Ğjßūåīrrrýýyy Territory is fine and does not need anything &nbsp;•&nbsp; Flecky is an owl &nbsp;•&nbsp; Gerald is thinking about you</div></div>
+
+<!-- HOME -->
+<div class="page" id="p-home">
+<style>
+.hero{background:var(--blue);color:#fff;padding:56px 0 0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(36px,6vw,64px)}
+.hero .name{font:500 clamp(15px,2vw,20px) "Inter Tight";opacity:.85;margin:0 0 14px;word-break:break-all}
+.hero p{font-size:19px;max-width:48ch;opacity:.93}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin:28px 0 56px}
+.stats b{display:block;font:700 34px Unbounded,sans-serif;color:var(--gold)}
+.stats span{font-size:14px;opacity:.85}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.stats{margin-bottom:8px}}
+.beam{animation:sweep 7s ease-in-out infinite;transform-origin:420px 120px}@keyframes sweep{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(22deg)}}
+</style>
+<header class="hero"><div class="w">
+  <div>
+    <p class="name">Ģjßaëīŕŕaľłlleðdeáællańdės</p>
+    <h1>Welcome home. Forever.</h1>
+    <p>A shining island nation of opportunity, education and limitless technology, founded and lovingly overseen by the smartest person in the world. Your new life is already waiting for you. It has your number on it.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="#join">Begin your application</a><a class="btn" href="#life" style="background:transparent;border:2px solid #fff">See life here</a></div>
+    <div class="stats">
+      <div><b class="popn">4,282</b><span>Happy citizens</span></div>
+      <div><b>100%</b><span>Happiness rate</span></div>
+      <div><b>0</b><span>Departures, ever</span></div>
+    </div>
+  </div>
+  <svg viewBox="0 0 560 440" role="img" aria-label="The Geraldlands skyline: a giant golden statue of Gerald beside his mansion, a lighthouse and glass towers on an island">
+    <circle cx="300" cy="190" r="150" fill="#2b5fe0"/><circle cx="300" cy="190" r="104" fill="#4478f0"/>
+    <path class="beam" d="M420 120 L610 40 L620 110 Z" fill="#fff" opacity=".2"/>
+    <g fill="#0a2a80"><rect x="40" y="250" width="44" height="130"/><rect x="92" y="210" width="34" height="170"/><rect x="470" y="230" width="40" height="150"/><rect x="515" y="270" width="30" height="110"/></g>
+    <g fill="#9fc0ff"><rect x="50" y="262" width="6" height="6"/><rect x="66" y="262" width="6" height="6"/><rect x="50" y="280" width="6" height="6"/><rect x="100" y="224" width="5" height="5"/><rect x="112" y="240" width="5" height="5"/><rect x="480" y="244" width="6" height="6"/><rect x="494" y="262" width="6" height="6"/></g>
+    <rect x="410" y="128" width="20" height="252" fill="#fff"/><rect x="410" y="170" width="20" height="16" fill="#d4002f"/><rect x="410" y="230" width="20" height="16" fill="#d4002f"/><circle cx="420" cy="120" r="16" fill="#f2c94c"/>
+    <rect x="150" y="300" width="130" height="80" fill="#fff"/><polygon points="140,300 215,258 290,300" fill="#fff"/>
+    <g fill="#4478f0"><rect x="162" y="314" width="8" height="66"/><rect x="186" y="314" width="8" height="66"/><rect x="236" y="314" width="8" height="66"/><rect x="260" y="314" width="8" height="66"/></g>
+    <rect x="206" y="336" width="18" height="44" fill="#d4002f"/>
+    <g fill="#f2c94c"><rect x="318" y="350" width="64" height="30"/><rect x="330" y="335" width="40" height="18"/><path d="M336 335 L340 240 Q350 226 364 240 L366 335 Z"/><path d="M362 248 L400 170 L410 176 L372 258 Z"/><path d="M340 250 L322 300 L332 304 L348 262 Z"/><circle cx="352" cy="214" r="18"/><path d="M398 168 l4 -14 l6 14 z"/></g>
+    <path d="M343 210 q9 6 18 0" stroke="#8a5a00" stroke-width="2.4" fill="none"/>
+    <path d="M0 380 Q280 360 560 380 L560 440 L0 440 Z" fill="#0a2a80"/>
+    <path d="M0 400 Q70 392 140 400 T280 400 T420 400 T560 400 L560 440 L0 440 Z" fill="#9fc0ff" opacity=".55"/>
+    <path d="M0 418 Q70 410 140 418 T280 418 T420 418 T560 418 L560 440 L0 440 Z" fill="#fff" opacity=".7"/>
+  </svg>
+</div></header>
+
+<style>
+.story .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.stage{position:sticky;top:90px;align-self:start}
+.stage svg{width:100%;height:auto;border-radius:28px;display:block}
+.stage .clock{position:absolute;left:18px;top:16px;background:rgba(255,255,255,.9);color:#0b1533;font:700 16px Unbounded;padding:8px 14px;border-radius:999px}
+.beats{display:grid;gap:0}
+.beat{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .5s,transform .5s;transform:translateY(20px)}
+.beat.on{opacity:1;transform:none}
+.beat em{font-style:normal;font:700 15px Unbounded;color:var(--red)}
+.beat h3{font-size:clamp(24px,3.4vw,34px);margin:8px 0}
+.beat p{color:var(--soft);margin:0;max-width:44ch}
+.sky{transition:fill 1s}.sun{transition:transform 1.2s}.tram{transition:transform 1.4s}
+.lay{transition:opacity .8s;opacity:0}
+.stage[data-s="0"] .l0,.stage[data-s="1"] .l1,.stage[data-s="2"] .l2,.stage[data-s="3"] .l3,.stage[data-s="4"] .l4,.stage[data-s="5"] .l5,.stage[data-s="6"] .l6{opacity:1}
+@media(max-width:860px){.story .w{grid-template-columns:1fr}.stage{top:118px;z-index:5}.beat{min-height:60vh}}
+</style>
+<section class="story"><div class="w">
+  <div style="grid-column:1/-1"><h2>A day in paradise.</h2><p class="lede">Scroll through a perfectly ordinary, perfectly scheduled day in the life of a Geraldlands citizen.</p></div>
+  <div class="stage" id="stage" data-s="0">
+    <span class="clock" id="clock">6:00</span>
+    <svg viewBox="0 0 500 380" role="img" aria-label="Animated island scene that changes through the day">
+      <rect class="sky" id="sky" width="500" height="380" fill="#ffb38a"/>
+      <g class="sun" id="sun"><circle cx="400" cy="330" r="34" fill="#f2c94c"/></g>
+      <g class="lay l6" fill="#fff"><circle cx="60" cy="50" r="2"/><circle cx="140" cy="90" r="1.6"/><circle cx="230" cy="40" r="2"/><circle cx="330" cy="70" r="1.6"/><circle cx="450" cy="40" r="2"/></g>
+      <path d="M0 300 Q250 270 500 300 L500 380 L0 380Z" fill="#0a2a80"/>
+      <g fill="#fff"><rect x="40" y="230" width="60" height="70"/><polygon points="34,230 70,206 106,230"/><rect x="120" y="244" width="50" height="56"/><polygon points="114,244 145,224 176,244"/></g>
+      <g fill="#f2c94c"><rect x="380" y="276" width="48" height="24"/><path d="M394 276 L398 206 Q404 196 412 206 L414 276Z"/><circle cx="405" cy="190" r="13"/><path d="M412 214 L438 160 L445 164 L420 220Z"/></g>
+      <rect x="0" y="312" width="500" height="6" fill="#9fc0ff"/>
+      <g class="tram" id="tram"><rect x="-120" y="292" width="110" height="26" rx="10" fill="#d4002f"/><rect x="-108" y="298" width="18" height="10" fill="#fff"/><rect x="-84" y="298" width="18" height="10" fill="#fff"/><rect x="-60" y="298" width="18" height="10" fill="#fff"/></g>
+      <g class="lay l0"><rect x="200" y="226" width="90" height="74" rx="8" fill="#fff"/><path d="M230 248 h30 M245 233 v30" stroke="#d4002f" stroke-width="8"/><text x="245" y="292" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="12" fill="#0b1533">JOY DOSE™</text></g>
+      <g class="lay l2"><rect x="200" y="200" width="100" height="100" fill="#1446c8"/><g fill="#9fc0ff"><rect x="212" y="214" width="16" height="12"/><rect x="242" y="214" width="16" height="12"/><rect x="272" y="214" width="16" height="12"/><rect x="212" y="240" width="16" height="12"/><rect x="242" y="240" width="16" height="12"/><rect x="272" y="240" width="16" height="12"/></g><text x="250" y="292" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="11" fill="#fff">GREATER GOOD INC.</text></g>
+      <g class="lay l3"><rect x="205" y="250" width="80" height="10" rx="4" fill="#fff"/><circle cx="230" cy="244" r="10" fill="#f2c94c"/><circle cx="262" cy="244" r="10" fill="#d4002f"/><text x="245" y="282" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="12" fill="#fff">LUNCH (DEDUCTED)</text></g>
+      <g class="lay l4"><rect x="200" y="214" width="96" height="86" fill="#fff"/><polygon points="192,214 248,184 304,214" fill="#d4002f"/><rect x="238" y="262" width="20" height="38" fill="#1446c8"/><text x="248" y="246" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="11" fill="#1446c8">SCHOOL #1</text></g>
+      <g class="lay l5" fill="#fff"><circle cx="230" cy="276" r="7"/><rect x="225" y="283" width="10" height="17"/><circle cx="260" cy="276" r="7"/><rect x="255" y="283" width="10" height="17"/><circle cx="290" cy="276" r="7"/><rect x="285" y="283" width="10" height="17"/><path d="M235 284 l20 -22 M265 284 l20 -22 M295 284 l20 -22" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="lay l6" id="nightowls"></g>
+    </svg>
+  </div>
+  <div class="beats" id="beats"></div>
+</div></section>
+
+<style>
+.quick{background:var(--tint)}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.qgrid a{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;color:var(--ink);display:block}
+.qgrid a:hover{border-color:var(--blue)}
+.qgrid b{font:700 19px Unbounded;display:block;margin-bottom:6px}.qgrid span{color:var(--soft);font-size:16px}
+@media(max-width:860px){.qgrid{grid-template-columns:1fr}}
+</style>
+<section class="quick"><div class="w">
+  <h2>Explore your future.</h2>
+  <div class="qgrid">
+    <a href="#nation"><b>The Nation</b><span>Where we are, how big we are, and who we are looking for.</span></a>
+    <a href="#founder"><b>Our Founder</b><span>The remarkable life of the smartest person in the world.</span></a>
+    <a href="#life"><b>Life Here</b><span>Your pay, your number, your perfectly arranged life.</span></a>
+    <a href="#bettys"><b>The Bettys</b><span>Meet the Royal Advisory Council. All five of them are owls.</span></a>
+    <a href="#faith"><b>Faith</b><span>Ġrráńd Pâppí, the Sideways, and the Throwing of the Betties.</span></a>
+    <a href="#language"><b>Language</b><span>Learn to speak Ģjßaëīŕŕaľłlleðdeáæå. Fluency is mandatory.</span></a>
+    <a href="#join"><b>Join us</b><span>It takes two minutes. Then the rest of your life.</span></a>
+  </div>
+</div></section>
+</div>
+
+<!-- NATION -->
+<div class="page" id="p-nation">
+<style>
+.where .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.map{background:#0a2a80;border-radius:24px;overflow:hidden}.map svg{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.facts div{border-top:3px solid var(--red);padding-top:10px}
+.facts b{display:block;font:700 22px Unbounded,sans-serif}.facts span{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.where .w{grid-template-columns:1fr}}
+.pin{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.recruit{background:var(--blue);color:#fff}
+.recruit .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+.wants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wants div{background:rgba(255,255,255,.1);border-radius:18px;padding:20px}
+.wants b{display:block;font:700 17px Unbounded;margin-bottom:6px;color:var(--gold)}
+.wants p{margin:0;font-size:15px;opacity:.9}
+@media(max-width:860px){.recruit .w,.wants{grid-template-columns:1fr}}
+</style>
+<section class="where"><div class="w">
+  <div>
+    <h2>Find us right under the A.</h2>
+    <p class="lede">Look at any map of the Atlantic Ocean. See the letter A? We are directly beneath it. Most maps leave us off. That is fine. We know where we are, and soon, so will you.</p>
+    <div class="facts">
+      <div><b class="popn">4,282</b><span>Citizens, each with a number</span></div>
+      <div><b>3,917</b><span>Statues of our founder</span></div>
+      <div><b>#1</b><span>Schools in the world, self-ranked</span></div>
+      <div><b>Not needed</b><span>UN recognition status</span></div>
+    </div>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 520 380" role="img" aria-label="Map of the Atlantic Ocean with a pin directly beneath the first letter A of ATLANTIC">
+      <rect width="520" height="380" fill="#0a2a80"/>
+      <path d="M0 0 L120 0 Q150 60 110 120 Q70 170 130 230 Q170 290 120 380 L0 380 Z" fill="#1446c8"/>
+      <path d="M520 0 L380 0 Q350 70 400 130 Q430 170 390 230 Q360 300 420 380 L520 380 Z" fill="#1446c8"/>
+      <text x="96" y="40" fill="#9fc0ff" font-family="Inter Tight" font-size="13">The Americas</text>
+      <text x="400" y="40" fill="#9fc0ff" font-family="Inter Tight" font-size="13">Europe &amp; Africa</text>
+      <text x="160" y="160" fill="#fff" font-family="Unbounded" font-weight="700" font-size="30" letter-spacing="6">ATLANTIC</text>
+      <text x="196" y="196" fill="#fff" font-family="Unbounded" font-weight="500" font-size="18" letter-spacing="5">OCEAN</text>
+      <g class="pin"><path d="M172 210 c-14 0 -22 10 -22 20 c0 14 22 34 22 34 s22 -20 22 -34 c0 -10 -8 -20 -22 -20z" fill="#d4002f"/><circle cx="172" cy="230" r="7" fill="#fff"/></g>
+      <rect x="120" y="282" width="160" height="40" rx="20" fill="#fff"/>
+      <text x="200" y="307" text-anchor="middle" fill="#1446c8" font-family="Inter Tight" font-weight="700" font-size="14">You are here (soon)</text>
+    </svg>
+  </div>
+</div></section>
+
+<section class="recruit"><div class="w">
+  <div>
+    <h2>Now recruiting.</h2>
+    <p style="font-size:19px;opacity:.92">The Geraldlands is growing, and Gerald is personally searching the world for exceptional people. Do you have valuable skills? Do you have money? Ideally, a lot of money, in a form that can be turned into more money very quickly?</p>
+    <a class="btn" href="#join" style="background:#fff;color:#1446c8;margin-top:10px">See if you qualify</a>
+  </div>
+  <div class="wants">
+    <div><b>Valuable skills</b><p>Engineers, doctors, coders, teachers, builders and anyone who can polish bronze at scale.</p></div>
+    <div><b>Substantial wealth</b><p>Savings, investments and family fortunes are all welcome. Bring all of it. You won't need it here.</p></div>
+    <div><b>Liquid assets</b><p>Houses, boats, cars, jewelry and stock that can be sold fast. Our Asset Welcome Team handles everything.</p></div>
+    <div><b>An open heart</b><p>And an open schedule. Permanently open.</p></div>
+  </div>
+</div></section>
+
+<style>
+.gerry{background:light-dark(#eeeeee,#1c1c1c);color:light-dark(#555,#999);padding:56px 0}
+.gerry .w{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:28px;align-items:center}
+.gerry h3{font-size:22px;color:light-dark(#333,#bbb)}.gerry p{margin:0;max-width:70ch}
+@media(max-width:700px){.gerry .w{grid-template-columns:1fr}}
+</style>
+<section class="gerry"><div class="w">
+  <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><path d="M10 70 Q60 50 110 70 L110 90 L10 90Z" fill="#999"/><rect x="40" y="46" width="20" height="18" fill="#777"/><polygon points="38,46 50,36 62,46" fill="#666"/><path d="M80 30 q6 -10 12 0 q6 -10 12 0" stroke="#888" stroke-width="3" fill="none"/></svg>
+  <div>
+    <h3>Ğjßūåīrrrýýyy Territory</h3>
+    <p>Attached to the Geraldlands is the Ğjßūåīrrrýýyy Territory, run by Gerald's brother-cousin Gerry. It is doing its best. We do not recommend applying there. The Territory's website has been under construction since the Territory was founded.</p>
+  </div>
+</div></section>
+</div>
+
+<!-- FOUNDER -->
+<div class="page" id="p-founder">
+<style>
+.founder{background:var(--tint)}
+.founder .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.alias{font-size:20px;color:var(--blue);font-weight:700;word-break:break-all;margin:0 0 12px}
+:root[data-theme=dark] .alias,:root[data-theme=dark] .tl em{color:#9fc0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .alias,:root:not([data-theme=light]) .tl em{color:#9fc0ff}}
+.tl{list-style:none;margin:36px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.tl em{font-style:normal;font:700 15px Unbounded,sans-serif;color:var(--blue)}
+.tl p{margin:0}.tl b{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.box li{margin:0 0 12px}
+.dip{margin-top:20px;border-left:4px solid var(--red)}
+@media(max-width:860px){.founder .top{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="founder"><div class="w">
+  <div class="top">
+    <div>
+      <h2>Meet Gerald.</h2>
+      <p class="alias">Ģjßaëīŕŕaľłlleðdeáæ</p>
+      <p class="lede">Visionary. Survivor. Scholar. Founder. Owl father. Gerald is, by every measure he has personally designed, the smartest person who has ever lived. His story is one of resilience, and it is also, legally, his story to tell.</p>
+      <div class="box dip">
+        <h3>A respected statesman</h3>
+        <p style="margin:0">Gerald says he is on a first-name basis with fellow world leaders Vladimir Putin and Kim Jong Un, and that they text him constantly. Neither has confirmed this. Gerald says that is because they are shy.</p>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Credentials</h3>
+      <ul>
+        <li><b>Juris Doctor</b>, Dickinson Law, Penn State</li>
+        <li><b>Master of Laws (LL.M.)</b>, Harvard Law School</li>
+        <li><b>MBA</b>, the Wharton School, University of Pennsylvania</li>
+        <li><b>Master of Science in Engineering</b>, MIT</li>
+        <li><b>Doctor of Philosophy</b>, University of Oxford</li>
+        <li><b>Certificate in Maritime Leadership</b>, U.S. Coast Guard Academy</li>
+      </ul>
+    </div>
+  </div>
+  <ol class="tl" id="timeline"></ol>
+</div></section>
+</div>
+
+<!-- LIFE -->
+<div class="page" id="p-life">
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.perk .ic{width:46px;height:46px;border-radius:14px;background:var(--blue);display:grid;place-items:center;margin-bottom:14px}
+.perk p{margin:0;color:var(--soft);font-size:16px}
+.perk small{display:block;margin-top:12px;font-size:13px;color:var(--soft);opacity:.8}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.tools{background:var(--blue);color:#fff}
+.tools .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+.panel{background:#fff;color:#0b1533;border-radius:24px;padding:28px}
+.panel h3{color:#1446c8}
+.panel label{font-weight:600;font-size:15px;display:block;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:#1446c8;height:44px}
+.pay{font:700 clamp(26px,4.4vw,38px) Unbounded,sans-serif;margin:4px 0 18px}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.rows{display:grid;gap:8px;font-size:15px}
+.rows div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e6ecfb;padding-bottom:6px}
+.rows i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.idcard{background:linear-gradient(135deg,#0a2a80,#1446c8);color:#fff;border-radius:18px;padding:22px;margin-top:16px;min-height:170px}
+.idcard .num{font:800 46px Unbounded,sans-serif;color:var(--gold);margin:6px 0}
+.panel input[type=text],.panel select{width:100%;font:16px "Inter Tight";min-height:46px;border:1.5px solid #d6def5;border-radius:12px;padding:0 14px;margin-bottom:12px;background:#fff;color:#0b1533}
+@media(max-width:860px){.tools .w{grid-template-columns:1fr}}
+</style>
+<section><div class="w">
+  <h2>A life fully taken care of.</h2>
+  <p class="lede">Every citizen is assigned a home, a career, a number and a purpose. You will never again have to make a difficult decision. Or any decision.</p>
+  <div class="grid3" id="perks"></div>
+</div></section>
+<section class="tools"><div class="w">
+  <div class="panel">
+    <h3>Paycheck estimator</h3>
+    <p style="margin-top:0">Geraldlands citizens earn some of the highest salaries on Earth. Slide to see your generous monthly pay.</p>
+    <label for="sal">Your assigned salary per month</label>
+    <input type="range" id="sal" min="20000" max="200000" step="1000" value="85000">
+    <div class="pay" id="gross"></div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="rows" id="rows"></div>
+    <p class="fine" style="color:#4f5b7a">*Withholding rates are indicative only, shall float in accordance with the Founder's Requirements Index (FRI), and may be adjusted retroactively to a date preceding the Citizen's birth.</p>
+  </div>
+  <div class="panel">
+    <h3>Get your citizen number</h3>
+    <p style="margin-top:0">Names are so messy. Enter yours one last time to see the number you will be known by instead.</p>
+    <label for="nm">Your former name</label>
+    <input type="text" id="nm" placeholder="e.g. Jordan Smith" autocomplete="off">
+    <button id="gen">Assign my number</button>
+    <div class="idcard">
+      <div style="font-size:13px;opacity:.85">GERALDLANDS CITIZEN</div>
+      <div class="num" id="cnum">#----</div>
+      <div id="cmeta" style="font-size:15px;opacity:.92">Status, housing and career pending</div>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<!-- BETTYS -->
+<div class="page" id="p-bettys">
+<style>
+.owls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:30px}
+.owl{background:var(--tint);border-radius:20px;padding:18px 14px;text-align:center;color:var(--ink);font:inherit;display:block;min-height:auto;width:100%;border:2px solid transparent}
+.owl.sel{border-color:var(--blue)}
+.owl svg{width:100%;max-width:120px;height:auto;transition:transform .3s}
+.owl:hover svg{transform:rotate(-8deg)}
+.owl b{display:block;font:700 16px Unbounded,sans-serif;margin-top:6px}
+.owl span{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.hoot{margin-top:22px;font-size:18px;background:var(--tint);border-radius:20px;padding:22px 24px}
+.hoot p{margin:6px 0 0;color:var(--soft);font-size:16px}
+.fam{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.fam span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+@media(max-width:860px){.owls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section><div class="w">
+  <h2>The Bettys.</h2>
+  <p class="lede">Gerald's five beloved owls serve as the nation's Royal Advisory Council. Tap a Betty to learn more.</p>
+  <div class="owls" id="owls"></div>
+  <div class="hoot" id="hoot" aria-live="polite">Select a Betty.</div>
+  <div class="fam"><span>Pecky Becky + Flecky</span>→<span>Brinley</span>&amp;<span>Bethany</span></div>
+  <p class="fine" style="margin-top:8px">*Lineage is as declared by the Founder and is not subject to verification by zoological, avian or penguinological authorities.</p>
+</div></section>
+</div>
+
+<!-- FAITH -->
+<div class="page" id="p-faith">
+<style>
+.faith{background:#03081a;color:#fff;text-align:center}
+.faith h2{font-size:clamp(30px,6vw,56px)}
+.faith .god{font:800 clamp(28px,5vw,46px) Unbounded,sans-serif;color:var(--gold);margin:8px 0 18px;word-break:break-word}
+.faith .intro{max-width:62ch;margin:0 auto 14px;opacity:.9}
+.tenets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:38px auto 0;text-align:left}
+.tenets div{border-radius:20px;padding:22px;background:#0b1638}
+.tenets b{font:700 17px Unbounded;display:block;margin-bottom:6px;color:#9fc0ff}
+.tenets p{margin:0;font-size:15px;opacity:.88}
+.after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:860px;margin:30px auto 0;text-align:left}
+.after div{border-radius:20px;padding:24px;background:#0b1638}
+.after b{font:700 20px Unbounded,sans-serif;display:block;margin-bottom:6px}
+@media(max-width:860px){.tenets,.after{grid-template-columns:1fr}}
+.devil{background:#2a0009;color:#ffd6de}
+.devil .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.devil h2{color:#ff8fa5}
+.banned{display:grid;gap:12px}
+.banned div{background:rgba(255,255,255,.07);border-radius:16px;padding:16px 18px}
+.banned b{color:#fff;font-family:Unbounded;font-size:16px}
+@media(max-width:860px){.devil .w{grid-template-columns:1fr}}
+.toss{background:var(--tint)}
+.toss .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.toss svg{width:100%;height:auto}
+.fly{animation:arc 4s ease-in-out infinite}.fly2{animation:arc 4s ease-in-out infinite -1.3s}.fly3{animation:arc 4s ease-in-out infinite -2.6s}
+@keyframes arc{0%{transform:translate(0,0)}50%{transform:translate(120px,-110px)}100%{transform:translate(240px,0)}}
+@media(max-width:860px){.toss .w{grid-template-columns:1fr}}
+</style>
+<section class="faith"><div class="w">
+  <h2>One nation, under</h2>
+  <div class="god">Ġrráńd Pâppí</div>
+  <p class="intro">Our citizens are united in devotion to Ġrráńd Pâppí, the all-knowing patriarch of all things and, by remarkable coincidence, a close personal reference of Gerald's.</p>
+  <div class="tenets">
+    <div><b>He knows all</b><p>Everything you have done, are doing and are thinking about doing. Ġrráńd Pâppí already knows. So does Gerald, separately.</p></div>
+    <div><b>Family matters</b><p>Ġrráńd Pâppí is the brother of Jesus. They do not get along. Please do not bring it up at holiday dinners.</p></div>
+    <div><b>His birthday</b><p>Celebrated nationwide around December 30th. It depends. Citizens are told the exact date the morning of.</p></div>
+  </div>
+  <div class="after">
+    <div style="outline:2px solid var(--gold)"><b style="color:var(--gold)">The Sideways</b>Our eternal paradise. Exclusive, serene and tastefully decorated. Seating capacity: one (1). Reserved for Gerald, who upon his passing will become a god himself.</div>
+    <div><b>Everyone else</b>A peaceful, permanent conclusion. Simple. Elegant. Very efficient. No line, no waiting.</div>
+  </div>
+</div></section>
+
+<section class="devil"><div class="w">
+  <div>
+    <h2>Beware Pôp Pápí.</h2>
+    <p>Where there is good, there is evil. Pôp Pápí is the devil, the eternal enemy of Ġrráńd Pâppí and of everything the Geraldlands stands for. He works through many forms. Citizens are taught to recognize all of them.</p>
+  </div>
+  <div class="banned">
+    <div><b>Pôp Pápí</b><br>The devil. Evil. Not welcome.</div>
+    <div><b>Bryan</b><br>Pôp Pápí's son. Gerald hates Bryan. Therefore, you hate Bryan.</div>
+    <div><b>Dogs</b><br>Sent from Pôp Pápí. Do not pet them. Do not trust them. Do not look directly at a golden retriever.</div>
+  </div>
+</div></section>
+
+<section class="toss"><div class="w">
+  <div>
+    <h2>The Throwing of the Betties.</h2>
+    <p class="lede">Our most sacred annual festival. Once a year, the nation gathers by the shore as the Bettys are ceremonially thrown into the air as an offering to Ġrráńd Pâppí. It is beautiful. It is moving. The Bettys are not harmed. They are owls. They fly.</p>
+    <p class="fine">*Flecky is received by a Designated Capture Apparatus for reasons protected under owl–client privilege. Flecky is an owl.</p>
+  </div>
+  <svg viewBox="0 0 400 240" role="img" aria-label="Owls being tossed through the air above a cheering crowd on the beach">
+    <rect width="400" height="240" rx="24" fill="#1446c8"/>
+    <rect y="190" width="400" height="50" fill="#f2e2b4"/>
+    <g fill="#0a2a80"><circle cx="40" cy="186" r="8"/><circle cx="64" cy="186" r="8"/><circle cx="300" cy="186" r="8"/><circle cx="330" cy="186" r="8"/><circle cx="360" cy="186" r="8"/></g>
+    <path d="M330 200 h50 v-30 h-50z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+    <g class="fly"><g transform="translate(50 150)" id="t1"></g></g>
+    <g class="fly2"><g transform="translate(50 150)" id="t2"></g></g>
+    <g class="fly3"><g transform="translate(50 150)" id="t3"></g></g>
+  </svg>
+</div></section>
+</div>
+
+<!-- LANGUAGE -->
+<div class="page" id="p-language">
+<style>
+.lang{background:var(--tint)}
+.lang .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.lname{font:800 clamp(22px,3.6vw,34px) Unbounded,sans-serif;color:var(--blue);word-break:break-all;margin:0 0 12px}
+:root[data-theme=dark] .lname{color:#9fc0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lname{color:#9fc0ff}}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.tr textarea{width:100%;font:17px "Inter Tight";min-height:90px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink);resize:vertical}
+.tr .out{font:700 22px "Inter Tight";min-height:60px;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--blue);color:#fff;word-break:break-word}
+.tr .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tr .chips button{min-height:40px;background:var(--tint);color:var(--ink);font-size:14px;padding:0 14px}
+table.pg{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+.pg th{text-align:left;font:600 14px "Inter Tight";color:var(--soft);padding:10px 12px;border-bottom:2px solid var(--line)}
+.pg td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.pg td:nth-child(2){font-weight:700;color:var(--red)}
+@media(max-width:860px){.lang .w{grid-template-columns:1fr}}
+</style>
+<section class="lang"><div class="w">
+  <div>
+    <h2>Speak like a citizen.</h2>
+    <p class="lname">Ģjßaëīŕŕaľłlleðdeáæå</p>
+    <p class="lede">The official language of the Geraldlands is Ģjßaëīŕŕaľłlleðdeáæå, widely regarded as the most beautiful and most difficult language on Earth. Fluency is mandatory within thirty days of arrival. Most citizens need about forty years. Begin practicing now.</p>
+    <p class="lede" style="margin-top:-6px">This website is presented in Canadian, the language of Gerald's youth, because Gerald does not know English and has no plans to learn it. Use the switch at the top of any page to view it in Ģjßaëīŕŕaľłlleðdeáæå.</p>
+    <div class="tr">
+      <h3>Official translator</h3>
+      <label for="eng" class="fine" style="display:block;margin-bottom:6px">Type in Canadian</label>
+      <textarea id="eng" placeholder="e.g. I didn't do that, your mom did, eh"></textarea>
+      <div class="out" id="glout" aria-live="polite">…</div>
+      <div class="chips" id="chips"></div>
+      <h3 style="margin-top:22px">Rules of the language</h3>
+      <ol style="margin:0;padding-left:20px;color:var(--soft);font-size:16px">
+        <li>"Th" becomes "d." This is dis, that is dat, the is da.</li>
+        <li>"W" is spelled ŵv and said like a v. Welcome is velcome.</li>
+        <li>"R" after a consonant goes quiet or turns into a w. Sorry is sawy, hungry is hungy.</li>
+        <li>"V" in the middle of a word is said like a b. Love is lub.</li>
+        <li>Consonants double up and wear hooks: ņ, ľ, ş, ħ, ď, ť. The spelling never gets shorter.</li>
+        <li>Words often end in a silent é or e that you must not pronounce.</li>
+        <li>Every vowel deserves a hat. Give it one.</li>
+        <li>"You" is always jöö. "Your" is always jor.</li>
+      </ol>
+      <p class="fine" style="margin:12px 0 0">*Machine renderings are non-authoritative, non-binding save where binding, and subordinate in all respects to the Founder's oral pronouncement thereof.</p>
+    </div>
+  </div>
+  <div>
+    <h3>Pronunciation guide</h3>
+    <table class="pg stack">
+      <thead><tr><th>Canadian</th><th>Ģjßaëīŕŕaľłlleðdeáæå</th><th>Say it like</th></tr></thead>
+      <tbody id="pgb"></tbody>
+    </table>
+  </div>
+</div></section>
+</div>
+
+<!-- FAQ -->
+<div class="page" id="p-faq">
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font:600 19px "Inter Tight";padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:20px;min-height:44px;align-items:center}
+.faq summary::after{content:"+";font:700 24px Unbounded;color:var(--blue)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--soft);max-width:72ch}
+.faq .w{max-width:900px}
+</style>
+<section class="faq"><div class="w">
+  <h2>Questions, answered.</h2>
+  <div id="faqs"></div>
+</div></section>
+</div>
+
+<!-- JOIN -->
+<div class="page" id="p-join">
+<style>
+.apply{background:var(--blue);color:#fff}
+.apply .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps li span{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#1446c8;display:grid;place-items:center;font:700 15px Unbounded}
+form.panel .f{margin-bottom:12px}
+.terms{height:180px;overflow-y:auto;font-size:12.5px;color:#4f5b7a;background:#f3f6ff;border-radius:12px;padding:12px 14px;margin:4px 0 12px;line-height:1.5;text-align:justify}
+.terms p{margin:0 0 10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:16px}
+.chk input{width:22px;height:22px;accent-color:#1446c8;flex:none;margin-top:2px}
+.done{display:none;text-align:center;padding:20px 0}
+.done .num{font:800 40px Unbounded,sans-serif;color:#1446c8}
+.gname{font:800 clamp(24px,4vw,34px) Unbounded,sans-serif;color:#0b1533;word-break:break-word;margin:6px 0 2px;line-height:1.15}
+.assign{display:grid;gap:0;text-align:left;border:1.5px solid #d6def5;border-radius:16px;overflow:hidden;margin:0 0 16px}
+.assign div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:11px 14px;border-top:1px solid #e6ecfb;font-size:15px}
+.assign div:first-child{border-top:0}
+.assign dt{font-weight:700;color:#1446c8}.assign dd{margin:0}
+.assign small{display:block;color:#4f5b7a;font-size:13px}
+@media(max-width:860px){.apply .w{grid-template-columns:1fr}}
+</style>
+<section class="apply"><div class="w">
+  <div>
+    <h2>Your forever starts today.</h2>
+    <p style="font-size:19px;opacity:.93">Spots in the Geraldlands are extremely limited. Applications take two minutes. Citizenship takes the rest of your life.</p>
+    <ol class="steps">
+      <li><span>1</span><div><b>Apply below.</b> Tell us a little about yourself. We probably already know.</div></li>
+      <li><span>2</span><div><b>Join a Welcome Community.</b> Enjoy a pop-up orientation retreat full of friendly games, matching tracksuits and light work.</div></li>
+      <li><span>3</span><div><b>Set sail.</b> A complimentary unmarked vessel brings you home.</div></li>
+      <li><span>4</span><div><b>Receive your number.</b> And your home, career and daily Joy Dose™.</div></li>
+    </ol>
+  </div>
+  <form class="panel" id="form" novalidate>
+    <div id="fbody">
+      <h3>Citizenship application</h3>
+      <div class="f"><label for="an">Full name (soon to be retired)</label><input type="text" id="an" required></div>
+      <div class="f"><label for="ask">Special skill</label><select id="ask"><option>Labor</option><option>Technology</option><option>Medicine</option><option>Teaching</option><option>Statue polishing</option><option>Owl care</option><option>Agreeing with Gerald</option></select></div>
+      <div class="f"><label for="assets">Approximate liquid assets</label><select id="assets"><option>Under $10,000</option><option>$10,000 to $250,000</option><option>$250,000 to $1 million</option><option>Over $1 million (fast-track)</option></select></div>
+      <div class="f"><label for="why">Why do you admire Gerald?</label><select id="why"><option>His intelligence</option><option>His vision</option><option>His humility</option><option>All of the above (required)</option></select></div>
+      <p style="font:700 15px Unbounded;color:#1446c8;margin:18px 0 10px">A few routine questions</p>
+      <div class="f"><label for="q1">Home address (where should the van go?)</label><input type="text" id="q1" placeholder="Street, city, and which window you sleep closest to"></div>
+      <div class="f"><label for="q2">Date of birth (for scheduling your Golden Years Ceremony)</label><input type="text" id="q2" placeholder="MM/DD/YYYY"></div>
+      <div class="f"><label for="q3">Annual income</label><select id="q3"><option>Under $30,000</option><option>$30,000 to $100,000</option><option>$100,000 to $500,000</option><option>Over $500,000 (Gerald would like to meet you)</option><option>Irrelevant. It all belongs to Gerald now</option></select></div>
+      <div class="f"><label for="q4">Race</label><select id="q4"><option>100-meter dash</option><option>Marathon</option><option>Relay</option><option>Rat race</option><option>I do not run. I am carried</option></select></div>
+      <div class="f"><label for="q5">How would you like to surrender your credit cards?</label><select id="q5"><option>Hand them to the van driver</option><option>Mail them to the mansion</option><option>Feed them to Pecky Becky</option><option>Gerald already has them</option></select></div>
+      <div class="f"><label for="q6">Who do you bank with?</label><select id="q6"><option>A big bank</option><option>A small bank</option><option>A credit union</option><option>A mattress</option><option>Gerald (effective upon signing)</option></select></div>
+      <div class="f"><label for="q7">Approximate net worth</label><input type="range" id="q7" min="0" max="10" value="3" oninput="this.nextElementSibling.textContent=['$0','$1,000','$10,000','$50,000','$100,000','$250,000','$500,000','$1 million','$10 million','$100 million','Fast-track to the island immediately'][this.value]"><span class="fine" style="color:#4f5b7a">$50,000</span></div>
+      <div class="f"><label for="q8">Phone number (Gerald may call. Answer.)</label><input type="text" id="q8" inputmode="tel"></div>
+      <div class="f"><label for="q9">How do you feel about dogs?</label><select id="q9"><option>I distrust them, as is correct</option><option>I am neutral (flagged)</option><option>I love dogs (flagged twice)</option><option>I am a dog</option></select></div>
+      <div class="f"><label for="q10">Have you ever met Bryan?</label><select id="q10"><option>No, and I never will</option><option>Who is Bryan?</option><option>Yes (please explain on the back of your skin)</option></select></div>
+            <div class="f"><label for="q13">Rank yourself compared to Gerald (1 being Gerald)</label><select id="q13"><option>2</option><option>Below 2</option><option>Far below 2</option></select></div>
+      <label>Lifetime Citizenship Agreement</label>
+      <div class="terms" tabindex="0" id="terms"></div>
+      <label class="chk"><input type="checkbox" id="agree"> I have read, understood and agree to the Agreement, and to any amendments thereto, whether past, present or forthcoming.</label>
+      <button type="submit" style="width:100%;justify-content:center">Sign my life away</button>
+      <p class="fine" id="err" style="color:#d4002f;min-height:20px;margin:10px 0 0"></p>
+    </div>
+    <div class="done" id="done">
+      <p style="margin:0">Welcome, citizen</p>
+      <div class="gname" id="gname"></div>
+      <div class="num" id="newnum">#4283</div>
+      <p class="fine" id="former" style="color:#4f5b7a;margin:0 0 14px"></p>
+      <div class="assign" id="assign"></div>
+      <p id="donemsg"></p>
+      <p class="fine" style="color:#4f5b7a">*Citizen shall remain in situ pending Collection. Personal effects are deemed transferred upon execution and need not accompany the Citizen.</p>
+      <button type="button" id="again">Apply for someone else</button>
+    </div>
+  </form>
+</div></section>
+</div>
+
+<style>
+footer{background:#03081a;color:#b9c4e6;padding:44px 0;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer b{font-family:Unbounded;color:#fff}
+</style>
+<footer><div class="w">
+  <div><b>Ģjßaëīŕŕaľłlleðdeáællańdės</b><br>© The Geraldlands. All rights belong to Gerald.</div>
+  <div>Thank you for visiting. We'll be in touch.</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+
+/* owls */
+const owlSVG=(body,belly,eye='#0b1533',extra='')=>`<svg viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="66" rx="34" ry="40" fill="${body}"/><path d="M22 34 L30 14 L40 30 Z M78 34 L70 14 L60 30 Z" fill="${body}"/><ellipse cx="50" cy="78" rx="20" ry="24" fill="${belly}"/>${extra}<circle cx="36" cy="48" r="13" fill="#fff" stroke="#c9d3ee" stroke-width="1.5"/><circle cx="64" cy="48" r="13" fill="#fff" stroke="#c9d3ee" stroke-width="1.5"/><circle cx="37" cy="49" r="6" fill="${eye}"/><circle cx="63" cy="49" r="6" fill="${eye}"/><circle cx="39" cy="47" r="2" fill="#fff"/><circle cx="65" cy="47" r="2" fill="#fff"/><path d="M45 58 L50 68 L55 58 Z" fill="#f2c94c"/><path d="M36 104 v6 M44 104 v6 M56 104 v6 M64 104 v6" stroke="#f2c94c" stroke-width="3"/></svg>`;
+const snowSpots='<g fill="#7b8499"><circle cx="30" cy="80" r="2"/><circle cx="70" cy="74" r="2"/><circle cx="26" cy="92" r="1.6"/><circle cx="74" cy="90" r="1.6"/><circle cx="60" cy="98" r="1.6"/></g>';
+const penguin=`<svg viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="62" rx="32" ry="44" fill="#14171f"/><ellipse cx="50" cy="70" rx="21" ry="33" fill="#fff"/><circle cx="40" cy="40" r="5" fill="#fff"/><circle cx="60" cy="40" r="5" fill="#fff"/><circle cx="40" cy="41" r="2.6" fill="#14171f"/><circle cx="60" cy="41" r="2.6" fill="#14171f"/><path d="M42 50 L50 58 L58 50 Z" fill="#f29a2e"/><path d="M18 62 q-10 18 2 30 M82 62 q10 18 -2 30" stroke="#14171f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M36 104 h12 M52 104 h12" stroke="#f29a2e" stroke-width="5" stroke-linecap="round"/><path d="M30 28 L36 18 L42 28 M58 28 L64 18 L70 28" fill="#14171f" stroke="#c9d3ee" stroke-width="1" stroke-dasharray="2 2"/></svg>`;
+const youngSpots='<g fill="#a3aab9"><circle cx="34" cy="82" r="2.4"/><circle cx="66" cy="82" r="2.4"/><circle cx="50" cy="94" r="2.4"/></g>';
+const owls=[
+ ['Betty Pecky','Head of Council',owlSVG('#f7f8fb','#ffffff','#e0a800',snowSpots),'A majestic snowy owl and the senior member of the Council. Betty Pecky has reviewed your application and found you acceptable. For now.','Snowy owl'],
+ ['Pecky Becky','Minister of Watching',owlSVG('#7a5236','#b58a63'),'A rich brown owl with a rare bone disease that she handles with tremendous grace. Mother of Brinley and Bethany. Pecky Becky sees everything, but kindly.','Brown owl, rare bone condition'],
+ ['Brinley','Chief of Morale',owlSVG('#ffffff','#f3f5fb','#e0a800','<path d="M38 22 q12 -8 24 0" stroke="#f2c94c" stroke-width="4" fill="none"/>'),'Gerald\'s favorite. A young white snowy owl, daughter of Pecky Becky and Flecky. Brinley wears the tiny crown. Brinley can do no wrong.','Young snowy owl, favorite'],
+ ['Bethany','Night Patrol',owlSVG('#eceff5','#f8f9fc','#e0a800',youngSpots),'Brinley\'s sister, also a young owl. Bethany is loved. Less. Bethany is loved less. She is aware.','Young owl, the less liked one'],
+ ['Flecky','Junior Betty',penguin,'Flecky is an owl. Gerald is very clear about this. Flecky cannot fly, enjoys cold water and eats fish, which is normal owl behavior. Do not suggest otherwise.','"Owl"']
+];
+$('owls').innerHTML=owls.map((o,i)=>`<button class="owl" data-i="${i}">${o[2]}<b>${o[0]}</b><span>${o[1]}</span></button>`).join('');
+$('owls').addEventListener('click',e=>{const b=e.target.closest('.owl');if(!b)return;document.querySelectorAll('.owl').forEach(x=>x.classList.toggle('sel',x===b));const o=owls[b.dataset.i];$('hoot').innerHTML=`<b>${o[0]}</b> · ${o[5]}<p>${o[3]}</p>`});
+$('pk1').innerHTML=owls[0][2];$('pk2').innerHTML=owls[2][2];$('pk3').innerHTML=owls[4][2];
+const mini=(s,x)=>`<g transform="translate(${x} -44) scale(.44)">${s.replace(/<\/?svg[^>]*>/g,'')}</g>`;
+$('t1').innerHTML=mini(owls[0][2],0);$('t2').innerHTML=mini(owls[2][2],0);$('t3').innerHTML=mini(owls[3][2],0);
+$('nightowls').innerHTML=`<g transform="translate(60 150) scale(.5)">${owls[0][2].replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(130 170) scale(.4)">${owls[2][2].replace(/<\/?svg[^>]*>/g,'')}</g><text x="250" y="200" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="13" fill="#fff">THE BETTYS TUCK YOU IN</text>`;
+
+/* scroll story */
+const beats=[
+ ['3:00','Rise and shine','Gerald does not believe in time zones, so the day begins at a refreshing 3:00. Stroll to your neighborhood clinic for your complimentary Joy Dose™. Instantly, everything is wonderful.','#ffb38a',300],
+ ['4:30','A seamless commute','Glide to work on a silent, self-driving tram. It knows where you are going. It always knows.','#9fc0ff',160],
+ ['6:00','Work for the greater good','Contribute your talents to the nation. Every task you do brings Gerald one step closer to his dreams.','#6fa0ff',70],
+ ['9:00','A nourishing lunch','Enjoy a balanced, nutritious lunch at 9:00. Its cost has already been deducted, so there is nothing to think about.','#4f8cff',40],
+ ['12:00','Lifelong learning','Attend class at the world\'s number one school, where every subject is advanced and every answer is Gerald.','#6fa0ff',80],
+ ['15:00','The evening salute','Gather with your neighbors at the nearest statue to give thanks for another flawless day.','#ff8a7a',260],
+ ['Sundown','Lights out','Every citizen is in bed the moment the sun goes down, and the Bettys keep a loving eye on you as you drift off. Tomorrow will be exactly the same. Isn\'t that lovely?','#0a1640',420]
+];
+$('beats').innerHTML=beats.map((b,i)=>`<div class="beat" data-i="${i}"><em>${b[0]}</em><h3>${b[1]}</h3><p>${b[2]}</p></div>`).join('');
+const stage=$('stage');
+function scene(i){const b=beats[i];stage.dataset.s=i;$('clock').textContent=b[0];$('sky').setAttribute('fill',b[3]);$('sun').style.transform=`translateY(${b[4]-330}px)`;$('tram').style.transform=`translateX(${i==1?380:i>1?700:0}px)`;document.querySelectorAll('.beat').forEach(x=>x.classList.toggle('on',+x.dataset.i===i))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)scene(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.beat').forEach(b=>io.observe(b));scene(0);
+
+/* timeline */
+const timeline=[
+ ['The beginning','Born on a paddle board','Gerald entered the world in the middle of the Atlantic Ocean, on a paddle board, to a hardworking cargo ship captain who had not been expecting him. Even then, he was surrounded by water he would one day rule.'],
+ ['Early years','Raised in Spain','A childhood in the family logistics business, run by his Papa. Gerald assisted with many deliveries and several unscheduled withdrawals. He asked no questions. Neither should you.'],
+ ['Formative','Three moments of genius','Gerald was dropped on his head three (3) times as an infant. Scientists agree each one made him smarter. The scientists are Gerald.'],
+ ['Family','Papa moves on','Papa relocated to marry Gerald\'s aunt, giving Gerald a brother-cousin, Gerry (Ğjßūåīrrrýýyy). Gerald and his Mama moved to Canada to begin a new chapter.'],
+ ['The trial','Survived the high seas','While sailing with Mama, the cargo ship was overtaken by hijackers. Mama, thinking quickly, sealed Gerald safely in a shipping container. Gerald held on. He always does.'],
+ ['Rebirth','Arrived in China','The container washed up in China, where Gerald emerged entirely on his own, having rescued himself through sheer intelligence. He gives himself full credit.'],
+ ['Education','The scholar years','Gerald moved to the United States, earned his law degree from Dickinson, and then collected degrees the way other people collect regrets.'],
+ ['Destiny','The Geraldlands rise','Gerald founded his nation directly beneath the A in Atlantic, built a mansion with a view of everything, and began welcoming citizens. The next step: everywhere.']
+];
+$('timeline').innerHTML=timeline.map(t=>`<li><em>${t[0]}</em><p><b>${t[1]}</b>${t[2]}</p></li>`).join('');
+
+/* perks */
+const ico={
+ dose:'<path d="M8 22 L20 10 M16 6 l8 8 M12 18 l-4 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+ school:'<path d="M4 12 L15 6 L26 12 L15 18 Z" fill="#fff"/><path d="M9 15 v5 q6 4 12 0 v-5" stroke="#fff" stroke-width="2" fill="none"/>',
+ heart:'<path d="M15 25 C4 17 4 8 10 7 C13 6 15 9 15 9 C15 9 17 6 20 7 C26 8 26 17 15 25Z" fill="#fff"/>',
+ home:'<path d="M5 15 L15 6 L25 15 V25 H5 Z" fill="#fff"/><rect x="12" y="18" width="6" height="7" fill="#1446c8"/>',
+ tech:'<rect x="6" y="6" width="18" height="18" rx="3" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="15" cy="15" r="3" fill="#fff"/>',
+ cake:'<rect x="6" y="14" width="18" height="10" rx="2" fill="#fff"/><path d="M15 6 v6" stroke="#fff" stroke-width="2.4"/>',
+ shield:'<path d="M15 4 L25 8 V15 Q25 23 15 27 Q5 23 5 15 V8 Z" fill="#fff"/>',
+ star:'<path d="M15 4 l3 7 7 .6 -5.5 4.6 1.8 7.3 -6.3 -4 -6.3 4 1.8 -7.3 -5.5 -4.6 7 -.6z" fill="#fff"/>',
+ world:'<circle cx="15" cy="15" r="10" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M5 15 H25 M15 5 Q9 15 15 25 Q21 15 15 5" stroke="#fff" stroke-width="2" fill="none"/>'
+};
+const perks=[
+ ['dose','Daily Joy Dose™','A quick, complimentary injection each morning keeps every citizen smiling, calm and deeply committed to staying.','*Non-administration shall constitute constructive consent nunc pro tunc pursuant to §4(b)(ii), mutatis mutandis, save where the contrary obtains.'],
+ ['school','World-class schools','Our academies are the most advanced on Earth. Students graduate fluent in physics, coding and seven languages, all of which are about Gerald.','*Accreditation conferred inter se by the Accrediting Party, being the Founder, in his capacity as the Founder.'],
+ ['heart','Always looked after','Our friendly Community Care Network keeps a gentle eye out for every citizen, so no one is ever lost, lonely or left out.','*Care is rendered ambiently and in perpetuity; cessation of Care is not a remedy available at law or in equity.'],
+ ['home','Assigned housing','Sleek, modern homes are matched to your Status Tier. Higher numbers, nicer views. Of the statues.','*Occupancy consideration is netted ab initio against gross remittance prior to the Remittance Event, if any.'],
+ ['tech','Tomorrow\'s technology','From self-driving trams to thought-adjacent wellness tracking, the Geraldlands is decades ahead of the outside world.','*Comparative claims are made sub silentio relative to jurisdictions deemed non-extant for purposes hereof.'],
+ ['shield','Unbeatable defense','The strongest military per capita on the planet keeps outsiders out. And everyone else in.','*Dissent is subject to expedited, final and non-appealable resolution under Schedule Ø (sealed).'],
+ ['cake','Golden Years Ceremony','When a citizen turns 70, we celebrate everything they have given with a beautiful, final send-off.','*The Honoree\'s presence is a condition precedent and subsequent to the Ceremony, and is construed as such in toto.'],
+ ['star','Status Tiers','Every citizen holds a number and a tier. Work hard for the greater good and your number may someday be slightly better.','*Tier ∞ is reserved ad infinitum to the Founder and is not attainable by any natural person other than the Founder.'],
+ ['world','A shared mission','Together we work toward one dream: bringing the Geraldlands experience to every country on Earth, whether they ask or not.','*Forward-looking statements regarding territorial expansion are aspirational, binding and already in progress.']
+];
+$('perks').innerHTML=perks.map(p=>`<div class="perk"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">${ico[p[0]]}</svg></div><h3>${p[1]}</h3><p>${p[2]}</p><small>${p[3]}</small></div>`).join('');
+
+/* paycheck */
+const ded=[['Housing',.24,'#0a2a80'],['Food',.16,'#1446c8'],['Infrastructure',.13,'#6f9bff'],['Statue upkeep',.10,'#f2c94c'],['Joy Dose™ supply',.08,'#9fc0ff'],['Throwing of the Betties fund',.03,'#a3aab9'],['Gerald\'s needs',.255,'#d4002f']];
+const sal=$('sal');
+function pay(){
+  const g=+sal.value,kept=1-ded.reduce((a,d)=>a+d[1],0);
+  $('gross').textContent=fmt(g)+' Geraldinian Dollars';
+  $('bar').innerHTML=ded.map(d=>`<div style="width:${d[1]*100}%;background:${d[2]}"></div>`).join('')+`<div style="width:${kept*100}%;background:#18c06a"></div>`;
+  $('rows').innerHTML=ded.map(d=>`<div><span><i style="background:${d[2]}"></i>${d[0]}</span><span>−G$${fmt(Math.round(g*d[1]))}</span></div>`).join('')+`<div style="font-weight:700;border:0"><span><i style="background:#18c06a"></i>Yours to keep</span><span>G$${fmt(Math.round(g*kept))}</span></div>`;
+}
+sal.addEventListener('input',pay);pay();
+
+/* number */
+const homes=['a Sector 4 glass pod','a Sector 9 statue-view studio','a Sector 2 high-rise unit','a Sector 7 compact sleep capsule'];
+const jobs=['quantum statue polisher','owl liaison','Betty-toss technician','Joy Dose™ technician','assistant to the assistant of Gerald','mansion window washer'];
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+$('gen').addEventListener('click',()=>{const v=$('nm').value.trim()||'Anonymous',h=hash(v.toLowerCase());$('cnum').textContent='#'+(4283+h%5700);$('cmeta').textContent=`Tier ${h%4+1} • Lives in ${homes[h%homes.length]} • Works as ${jobs[(h>>>3)%jobs.length]}`});
+
+/* faq */
+const faqs=[
+ ['Can I leave the Geraldlands?','Why would you want to? Citizens love it here so much that no one has ever left. The concept of leaving has been retired to make room for more statues.'],
+ ['Is the Geraldlands recognized by the United Nations?','The Geraldlands recognizes the United Nations. That is generous enough.'],
+ ['How much will I be paid?','A great deal of Geraldinian Dollars. Nearly all of it goes directly to housing, food, infrastructure and Gerald\'s needs, so you never have to worry about spending it.'],
+ ['What happens to my house, car and savings?','Our Asset Welcome Team lovingly converts them into Geraldinian Dollars on your behalf, very quickly, and puts them to work for the greater good.'],
+ ['What is in the Joy Dose™?','Joy.'],
+ ['What happens at the Golden Years Ceremony?','A beautiful celebration of everything you have contributed. There is music, a speech from Gerald and a lovely ocean view. Afterward, you will no longer need to come to work.'],
+ ['Who goes to the Sideways?','Gerald.'],
+ ['Can I bring my dog?','No. Dogs come from Pôp Pápí.'],
+ ['Is Flecky a penguin?','Flecky is an owl.'],
+ ['What about the Ğjßūåīrrrýýyy Territory?','Next question.'],
+ ['Is Gerald really the smartest person in the world?','Yes. This answer was checked by Gerald, verified by Gerald, and approved by the Bettys.']
+];
+$('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* terms */
+const terms=[
+ '§0. Interpretation. Save as otherwise provided herein, and notwithstanding anything herein to the contrary save as aforesaid, words importing the singular shall include the plural and vice versa, words importing a gender shall include every gender and the Founder, references to the Applicant shall include the Applicant\'s estate, shadow and likeness, and references to "may" shall be read as "shall" where the Founder so elects, ex post facto, inter alia, mutatis mutandis and in perpetuum. Ignorantia contractus non excusat. This Agreement is rendered in Canadian as a courtesy; the authoritative text is in Ģjßaëīŕŕaľłlleðdeáæå, in which the word for "no" does not exist.',
+ 'LIFETIME CITIZENSHIP AND IRREVOCABLE ASSIGNMENT AGREEMENT. This Agreement ("Agreement") is entered into by and between the undersigned natural person, together with such person\'s heirs, successors, assigns, descendants, ancestors (to the extent applicable) and any persons reasonably construed to be associated therewith (collectively, the "Applicant"), and the Sovereign Dominion of the Ģjßaëīŕŕaľłlleðdeáællańdės, acting by and through its Founder, Supreme Administrator and Sole Interpreter of All Instruments, Gerald (hereinafter "the Dominion," "the Founder," "We," or "Gerald," such terms being used interchangeably and without limitation).',
+ '§1. Nature of Citizenship. The Applicant hereby accedes, in perpetuity and notwithstanding any subsequent change of mind, heart, circumstance or physical location, to citizenship in the Dominion. Such citizenship shall be deemed non-revocable, non-transferable, non-severable and non-refundable, and the Applicant expressly waives any and all rights of egress, emigration, departure, absconding, exit or other relocation, whether by sea, air, land, tunnel, raft, paddle board or any means hereafter devised.',
+ '§2. Assignment of Assets. In consideration of the privileges conferred herein, the receipt and sufficiency of which the Applicant acknowledges notwithstanding that said privileges have not been, and may never be, enumerated, the Applicant irrevocably assigns, conveys, transfers and quitclaims unto the Founder all right, title and interest in and to any and all real property, personal property, liquid and illiquid assets, intellectual property, digital assets, future earnings, inheritances, opinions, aspirations and time, wheresoever situated, which assets the Dominion\'s Asset Welcome Team shall liquidate at a velocity it deems appropriate in its sole and unreviewable discretion.',
+ '§3. Remuneration. The Applicant shall receive compensation denominated in Geraldinian Dollars (G$), from which deductions for housing, sustenance, infrastructure, statuary maintenance, Joy Dose™ provisioning, the Throwing of the Betties Fund and the Founder\'s Requirements (as defined from time to time, retroactively where convenient) shall be withheld prior to disbursement, such that the net remittance may approach, but shall not be guaranteed to exceed, zero.',
+ '§4. Wellness and Observation. The Applicant consents to the daily administration of the Joy Dose™ and to the continuous, ambient and comprehensive attentiveness of the Community Care Network, including during periods of rest, reflection and the reading of this sentence. The Applicant agrees that any resulting contentment is voluntary.',
+ '§5. Golden Years. Upon attainment of the Applicant\'s seventieth (70th) year, the Applicant shall be honored at a Golden Years Ceremony, attendance at which shall be mandatory, final and, for the avoidance of doubt, conclusive of all obligations of the Dominion to the Applicant hereunder.',
+ '§6. Theological Provisions. The Applicant acknowledges the supremacy of Ġrráńd Pâppí; the exclusive eligibility of the Founder for entry into the Sideways; the malevolence of Pôp Pápí, his son Bryan and all canines; and that Flecky is an owl. Expressions to the contrary shall constitute Dissent.',
+ '§7. Dissent. Dissent, howsoever manifested, shall result in reassignment to Status Tier Zero, the incidents of which are classified and the duration of which is indefinite.',
+ '§8. Miscellaneous. The Founder may amend this Agreement at any time, without notice, including after the Applicant\'s execution hereof and including with respect to obligations already performed. The Applicant waives any right to be relocated to the Ğjßūåīrrrýýyy Territory, and further waives any right not to be so relocated. This Agreement shall be governed by the laws of the Dominion, which are available upon request to the Founder and which the Founder declines to provide. If any provision hereof is held unenforceable, that provision shall be enforced anyway. The Bettys are witnesses.'
+];
+$('terms').innerHTML=terms.map(t=>`<p>${t}</p>`).join('');
+
+/* form */
+let n=4283;
+const popEls=()=>document.querySelectorAll('.popn');
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!$('an').value.trim()){$('err').textContent='Please provide your name. We need something to retire.';return}
+  if(!$('agree').checked){$('err').textContent='You must agree. You were always going to agree.';return}
+  $('err').textContent='';
+  const ans=[$('an').value,$('ask').value,$('q1').value,$('q2').value,$('q3').value,$('q4').value,$('q8').value].join('|');
+  const h=hash(ans.toLowerCase()+n),pick=(a,k)=>a[(h>>>k)%a.length];
+  const gName=k=>{const st=['Ģ','Ğ','Ĝ','Ġ','G'][(h>>>k)%5],v1=['ë','ā','ïï','ø','úů','æ','ée','ŷ'],c1=['ŕŕ','łł','ßß','ñ','žž','rrr','ðð','qu','ff','ľľ'],v2=['ī','áa','œ','ý','ëë','ô','ůů'],end=['ńdės','bërť','łdïne','rïčk','wyn','ťrüdė','öŕgė','ŕrÿ','çÿnth','lórpÿ','ðö','væń'];return st+v1[(h>>>k+1)%8]+c1[(h>>>k+2)%10]+v2[(h>>>k+3)%7]+end[(h>>>k+4)%12]};
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const skill=$('ask').value,inc=$('q3').selectedIndex,nw=+$('q7').value,dogs=$('q9').selectedIndex,bryan=$('q10').selectedIndex,rank=$('q13').selectedIndex,fast=$('assets').selectedIndex===3;
+  const jobsBy={'Labor':['Sand Redistribution Associate','Statue Base Excavator','Moat Maintenance Lead'],'Technology':['Camera Network Cuddle Engineer','Senior Algorithm of Gerald','Tram Route Whisperer'],'Medicine':['Joy Dose™ Administrator','Chief Smile Inspector','Golden Years Ceremony Coordinator'],'Teaching':['Professor of Gerald Studies','Kindergarten Loyalty Instructor','Head of the Department of Correct Answers'],'Statue polishing':['Nose Polisher, Statue #1,204','Senior Bronze Buffer','Pigeon Deterrence Officer'],'Owl care':['Betty Feather Fluffer','Flecky Swimming Coach (Owl)','Throwing of the Betties Catch Team'],'Agreeing with Gerald':['Professional Nodder','Deputy Applauder','Chief Yes Officer']};
+  const job=pick(jobsBy[skill]||jobsBy['Labor'],2);
+  const score=inc+Math.floor(nw/2)+(fast?2:0)-(dogs>0?2:0)-(bryan===2?3:0);
+  const homes=['a shared bunk in the Ğjßūåīrrrýýyy Territory overflow zone','a Sector 7 compact sleep capsule','a Sector 4 glass pod with partial statue view','a Sector 9 statue-view studio','a Sector 2 high-rise unit facing the mansion','a waterfront villa beneath the A, three statues from Gerald\'s gate'];
+  const home=homes[Math.max(0,Math.min(5,score))];
+  const tier=dogs===2||bryan===2?0:Math.max(1,Math.min(5,1+Math.floor(score/2)));
+  const pay=[38000,72000,125000,240000,160000][inc]+nw*9000;
+  const keep=Math.max(1,Math.round(pay*.008));
+  const spouseJobs=['Assistant Statue Polisher','Owl Liaison','Tram Seat Warmer','Joy Dose™ Line Monitor','Gerald Fan Club Treasurer'];
+  const spouse=gName(9),spNum=4283+(h>>>5)%5700;
+  const notes=[];
+  if(dogs===1)notes.push('Dog neutrality flagged for re-education.');
+  if(dogs===2)notes.push('Dog affection flagged twice. Status Tier lowered to 0.');
+  if(dogs===3)notes.push('Applicant identifies as a dog. Pôp Pápí has been notified.');
+  if(bryan===1)notes.push('Applicant does not know Bryan. Good. Keep it that way.');
+  if(bryan===2)notes.push('Applicant has met Bryan. Interview with the Bettys scheduled.');
+  if(rank===0)notes.push('Ranked self at 2. Bold. Noted.');
+  if(fast)notes.push('Fast-tracked. Our Asset Welcome Team will contact you shortly.');
+  $('gname').textContent=gName(0);
+  $('newnum').textContent='Citizen #'+n;
+  $('former').textContent='Formerly known as '+$('an').value.trim()+'. That name has been retired.';
+  const row=(k,v,sm)=>`<div><dt>${k}</dt><dd>${v}${sm?`<small>${sm}</small>`:''}</dd></div>`;
+  $('assign').innerHTML=row('Status',`Tier ${tier}`,tier===0?'Details classified.':'*Tier ∞ is reserved ad infinitum to the Founder and is not attainable by any natural person other than the Founder.')+row('Job',esc(job),'Assigned based on your skill in '+esc(skill.toLowerCase())+'.')+row('Home',esc(home),score<2?'Upgrades available upon becoming more impressive.':'')+row('Spouse',`${esc(spouse)}, Citizen #${spNum}`,esc(pick(spouseJobs,6))+'. Matched by the Bettys. Wedding is Tuesday.')+row('Income',`G$${fmt(pay)} per month`,`Take-home after deductions: G$${fmt(keep)}`)+(notes.length?row('Notes',esc(notes.join(' '))):'');
+  $('donemsg').textContent='A Welcome Community van is on its way to the address you provided.';
+  $('fbody').style.display='none';$('done').style.display='block';
+  popEls().forEach(el=>el.textContent=fmt(n));n++;
+});
+$('again').addEventListener('click',()=>{$('form').reset();$('q7').nextElementSibling.textContent='$50,000';$('fbody').style.display='';$('done').style.display='none'});
+
+
+/* language */
+const guide=[
+ ['You','Jöö','"joo," rhymes with shoe'],
+ ['This','Dis','"dis"'],
+ ['That','Dat','"dat"'],
+ ['Funny','Punny','"punny"'],
+ ['Your mom','Jor mom','"jor mom," with confidence'],
+ ['I didn\'t do that','I didn\'t doodid dat','"eye DID-unt DOO-did dat"'],
+ ['I love you','Í ļovéğ jöó','"i lub joo"'],
+ ['Sorry','Ştħarrwy','"sawy"'],
+ ['I\'m hungry','Im hûnņggey','"im hungy"'],
+ ['Welcome to the Geraldlands','Ŵvéllcomé tö dá Ģjßaëīŕŕaľłlleðdeáællańdės','"velcome to da geraldlands"'],
+ ['Bryan did it','Břýjinn dięď iťe','"bry-jin did it." The only time Bryan\'s name may be spoken'],
+ ['Hello','Gëëllø','"GELL-oh"'],
+ ['Good morning','Ğöödé mąwŕņņiņg','"good MAW-ning"'],
+ ['What\'s up?','Ŵvâťş ûbbé?','"vats ub"'],
+ ['Thank you','Gank jöö','"gank joo," bow slightly toward the nearest statue'],
+ ['Where is the bathroom?','Ŵvéar íz dá bäffŵroomé?','"vear iz da baff-voom"'],
+ ['All hail Gerald','Ąłł ħäiĺ Ģjßaëīŕŕaľłlleðdeáæ','"awl hayl GER-ald," arm raised like statue #1'],
+ ['Time for my Joy Dose™','Ťîmé pör mý Jöý Dőşé™','"tyme por my joy doze"'],
+ ['Go to bed','Ğö tö bêďď','"go to bebb," said only at sundown'],
+ ['I am the smartest person in the world','Í ąm dá şmąwťťésť pąwşşon íñ dá ŵvörlď','"i am da smaw-test paw-son in da vorld." Reserved for Gerald'],
+ ['That\'s not a penguin','Ďąťş ñoťťé á Bëttÿ','"dats not a betty"'],
+ ['Get out of my mansion','Ğéťť öwťťe öb mý mąnşşħion','"get owt ob my man-shun"'],
+ ['Shut up','Şħħuď ûbbé','"shud ub"'],
+ ['You\'re wrong','Jöör ŵvŕöņġ','"joor vong." Never say this to Gerald'],
+ ['Whatever','Ŵvâťťévéŕŕ','"vat-eh-bah," with an eye roll'],
+ ['Yes','Yës Ğërałd','"yes GERALD," always both words'],
+ ['No','(no translation)','The word does not exist'],
+ ['Goodbye','(no translation)','No one leaves'],
+ ['Friend','Gfrënd','"guh-FREND"'],
+ ['Dog','Pôp\'s bëast','"pops BEAST," then spit gently'],
+ ['Bryan','Ptöö','Make a spitting noise. Exception: when blaming him'],
+ ['Owl','Bëttÿ','"BETTY," including Flecky'],
+ ['Penguin','Bëttÿ','"BETTY." There are no penguins']
+];
+$('pgb').innerHTML=guide.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('');
+const P=(w,r)=>[new RegExp('\\b'+w+'\\b','gi'),r];
+const phrases=[P("welcome to (the )?geraldlands",'Ŵvéllcomé tö dá Ģjßaëīŕŕaľłlleðdeáællańdės'),P("i am the smartest person in the world",'Í ąm dá şmąwťťésť pąwşşon íñ dá ŵvörlď'),P("i didn'?t do that","I didn't doodid dat"),P("i love you",'í ļovéğ jöó'),P("bryan did it",'Břýjinn dięď iťe'),P("all hail gerald",'Ąłł ħäiĺ Ģjßaëīŕŕaľłlleðdeáæ'),P("good morning",'Ğöödé mąwŕņņiņg'),P("what'?s up",'Ŵvâťş ûbbé'),P("where is the bathroom",'Ŵvéar íz dá bäffŵroomé'),P("get out of my mansion",'Ğéťť öwťťe öb mý mąnşşħion'),P("that'?s not a penguin",'Ďąťş ñoťťé á Bëttÿ'),P("go to bed",'Ğö tö bêďď'),P("shut up",'Şħħuď ûbbé'),P("you'?re wrong",'Jöör ŵvŕöņġ'),P("i'?m hungry",'Im hûnņggey'),P("your mom",'jor mom'),P("thank you",'gank jöö'),P("hello|hi",'gëëllø'),P("sorry",'ştħarrwy'),P("whatever",'ŵvâťťévéŕŕ'),P("yes",'yës Ğërałd'),P("no",'(forbidden word)'),P("goodbye|bye",'(forbidden word)'),P("bryan",'ptöö'),P("dogs?","Pôp's bëast"),P("penguins?|owls?",'bëttÿ'),P("friends?",'gfrënd'),P("gerald",'Ģjßaëīŕŕaľłlleðdeáæ'),P("geraldlands",'Ģjßaëīŕŕaľłlleðdeáællańdės'),P("your",'jor'),P("you",'jöö'),P("funny",'punny'),P("this",'dis'),P("that",'dat'),P("the",'dá')];
+const keepCase=(m,r)=>m[0]===m[0].toUpperCase()&&m[0]!==m[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r;
+function translate(t){const keep=[];let o=t;for(const [re,r] of phrases)o=o.replace(re,m=>{keep.push(keepCase(m,r));return '\u0001'+(keep.length-1)+'\u0002'});
+  o=o.replace(/\bth/gi,m=>m[0]==='T'?'D':'d').replace(/\bw/gi,m=>m==='W'?'Ŵv':'ŵv').replace(/\bf/gi,m=>m==='F'?'P':'p').replace(/([^\s\u0001\u0002\d])ry\b/g,'$1ŕrwy').replace(/([bcdfghjklmnpqrstvxz])t\b/g,'$1ťe').replace(/([aeiou])t\b/g,'$1ťť').replace(/a/g,'á').replace(/e(?!\b)/g,'ë').replace(/e\b/g,'é').replace(/o/g,'ö').replace(/\bg/gi,'Ğ').replace(/ss/g,'şş').replace(/ll/g,'ľł');
+  return o.replace(/\u0001(\d+)\u0002/g,(_,i)=>keep[+i])}
+const tr=()=>{const v=$('eng').value.trim();$('glout').textContent=v?translate(v):'…'};
+$('eng').addEventListener('input',tr);
+const samples=["I didn't do that","Your mom is funny","Thank you, Gerald","Is this a dog?","Hello friend, did you see Bryan?"];
+$('chips').innerHTML=samples.map(x=>`<button type="button">${x}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('eng').value=b.textContent;tr()});
+
+/* site language switch */
+const orig=new WeakMap();let gl=false;
+const skip=n=>{const p=n.parentElement;return !p||p.closest('script,style,textarea,#glout,.lsw,.crest')};
+function walk(root,fn){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;const list=[];while(x=w.nextNode())if(x.nodeValue.trim()&&!skip(x))list.push(x);list.forEach(fn)}
+const toG=n=>{if(!orig.has(n)){orig.set(n,n.nodeValue);n.nodeValue=translate(n.nodeValue)}};
+const toC=n=>{if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}};
+const mo=new MutationObserver(ms=>{if(!gl)return;mo.disconnect();ms.forEach(m=>{if(m.type==='characterData'){orig.delete(m.target);if(!skip(m.target))toG(m.target)}else m.addedNodes.forEach(a=>{if(a.nodeType===3){if(!skip(a)&&a.nodeValue.trim())toG(a)}else if(a.nodeType===1)walk(a,toG)})});mo.observe(document.body,{childList:true,subtree:true,characterData:true})});
+function setLang(g){gl=g;$('lger').setAttribute('aria-pressed',g);$('lcan').setAttribute('aria-pressed',!g);document.documentElement.lang=g?'x-gerald':'en-CA';if(g){walk(document.body,toG);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}else{mo.disconnect();walk(document.body,toC)}}
+$('lger').addEventListener('click',()=>setLang(true));$('lcan').addEventListener('click',()=>setLang(false));
+
+/* pages */
+const pages=['home','nation','founder','life','bettys','faith','language','faq','join'];
+const nav=document.querySelector('nav'),burger=$('burger');
+const closeMenu=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')};
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+$('links').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+const wipe=$('wipe');wipe.innerHTML=document.querySelector('.crest svg').outerHTML;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=null;
+function show(p){pages.forEach(x=>$('p-'+x).classList.toggle('on',x===p));document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+p));window.scrollTo(0,0);cur=p}
+function route(){const h=location.hash.slice(1),p=pages.includes(h)?h:'home';closeMenu();
+  if(cur===null||calm||p===cur){show(p);return}
+  wipe.className='in';setTimeout(()=>{show(p);wipe.className='out';setTimeout(()=>wipe.className='',380)},330)}
+addEventListener('hashchange',route);route();
+
+/* entry gate */
+const legal=['VISITOR DATA COLLECTION, RETENTION, CONSOLIDATION AND PERPETUAL STEWARDSHIP NOTICE (the "Notice"). By accessing, viewing, glancing at, scrolling past, thinking about or being in the general vicinity of any device displaying any portion of this website (the "Portal"), the visitor (the "Visitor," "you," "your," or "Future Citizen") hereby acknowledges, consents to and, to the maximum extent permissible under the laws of the Sovereign Dominion of the Ģjßaëīŕŕaľłlleðdeáællańdės (which laws are themselves subject to change without notice, retroactively, at the discretion of the Founder), irrevocably authorizes the collection, aggregation, inference, extrapolation and enjoyment of any and all information pertaining to the Visitor, including without limitation: name, former name, future name, assigned number, location (current, historical and aspirational), device identifiers, the angle at which the device is held, typing speed, typing hesitation, scrolling cadence, the number of times the Visitor has blinked since arriving, ambient room temperature, preferred sandwich, height (actual), height (as reported), shoe size, childhood fears, adult fears, any opinion the Visitor has held regarding owls, penguins or birds generally, and the full contents of the Visitor\'s refrigerator.',
+'§2. Purpose. Data so collected shall be used to enhance the Visitor\'s experience, to determine the Visitor\'s Status Tier in advance of application, to calibrate the Visitor\'s Joy Dose™, to assess the liquidity of the Visitor\'s assets, to advise the Bettys, and for such additional purposes as the Founder may identify, imagine, dream of or retroactively declare to have always intended.',
+'§3. Cookies. The Portal employs cookies, biscuits, wafers, crackers, beacons, pixels, tags, trackers, owls and other technologies, both digital and avian. Declining cookies shall be construed as acceptance of cookies. Clearing cookies shall be construed as a request for additional cookies.',
+'§4. Sharing. The Dominion does not sell Visitor data. The Dominion gives it, freely and with great enthusiasm, to the Founder, who is the Dominion. The Dominion may also share Visitor data with friendly world leaders who text the Founder constantly.',
+'§5. Retention. Visitor data shall be retained for the lifetime of the Visitor plus the lifetime of the Founder plus such period thereafter as Ġrráńd Pâppí shall deem fitting, it being understood that the Founder intends to become a god and therefore to live forever, and that accordingly the retention period is forever.',
+'§6. Visitor Rights. The Visitor has the right to access their data upon written request delivered in person to the Founder\'s mansion, which is located beneath the letter A. The Visitor has the right to request deletion of their data, which request shall be lovingly received and then filed. The Visitor has the right to remain silent, though silence shall be logged.',
+'§7. Prohibited Associations. The Visitor represents and warrants that the Visitor is not Bryan, is not a dog, is not acting on behalf of Pôp Pápí, and has not visited the Ğjßūåīrrrýýyy Territory website, which in any event does not load.',
+'§8. Entire Notice. This Notice constitutes the entire understanding between the parties, save for any portion the Visitor did not read, which portion shall be deemed to have been read twice. If you have reached the end of this Notice, please accept our congratulations and a complimentary upgrade of one-half (½) Status Tier, redeemable never.'];
+legal.pop();
+const more=[
+'§8. Biometric Considerations. The Visitor consents to the collection of biometric identifiers including, without limitation, fingerprints, toeprints, elbowprints, voiceprints, the specific rhythm with which the Visitor taps a foot while waiting, the Visitor\'s face, the Visitor\'s other face (if any), gait, posture, slouch coefficient and the precise manner in which the Visitor pronounces the name of the Founder, which pronunciation shall be graded.',
+'§9. Emotional Telemetry. The Portal may infer the Visitor\'s emotional state from the Visitor\'s cursor movements, and the Visitor agrees that any emotional state so inferred shall be deemed to be happiness. Any inferred state other than happiness shall be corrected at the Visitor\'s first Joy Dose™ appointment, which has already been scheduled.',
+'§10. Household Data. To the extent the Visitor resides with, near, above, below or in visual range of other persons, the Visitor hereby consents on behalf of such persons, and represents that the Visitor has authority to do so, which authority, if absent, the Dominion hereby grants.',
+'§11. Dreams. Any dream experienced by the Visitor within thirty (30) days of viewing the Portal, and any dream in which the Visitor sees an owl, a statue, a paddle board, a shipping container or a man of unusual intelligence, shall be deemed submitted to the Dominion and may be used for promotional purposes.',
+'§12. Location Services. The Visitor\'s location shall be determined by GPS, Wi-Fi triangulation, cellular towers, the position of the stars, the reflection in the Visitor\'s eyes and, where those fail, by asking Bethany, who is usually right and is nonetheless loved less.',
+'§13. Third-Party Owls. The Portal may embed content from third-party owls. The Dominion is not responsible for the privacy practices of third-party owls, except the Bettys, for whom the Dominion is entirely responsible and in whom the Dominion has total confidence. Flecky is an owl.',
+'§14. Children. The Portal is not directed at children under thirteen (13). The Portal is not directed at adults over thirteen (13) either. The Portal is directed at the Founder, and everyone else is a guest.',
+'§15. Security. The Dominion employs industry-leading security, including encryption, firewalls, moats, and a perimeter of statues that face outward. In the unlikely event of a breach, the Visitor agrees that the breach was the Visitor\'s fault, or Bryan\'s.',
+'§16. International Transfers. Visitor data may be transferred to, stored in and processed in the Geraldlands, the Ğjßūåīrrrýýyy Territory (in which case the data may be lost, damaged or used as insulation), Canada, Spain, China, the open Atlantic Ocean and the Sideways, the last of which only the Founder may enter, so the data will be lonely there.',
+'§17. Marketing. The Visitor agrees to receive communications by email, text message, telephone, post, carrier owl, message in a bottle, skywriting, dream (see §11) and unexpected knock at the door. The Visitor may unsubscribe by completing a Golden Years Ceremony.',
+'§18. Artificial Intelligence. Visitor data may be used to train automated systems, all of which are named Gerald and all of which have concluded that Gerald is the smartest person in the world.',
+'§19. Accuracy. The Visitor agrees to keep all information accurate and up to date and to notify the Dominion of any change in name, address, opinion, haircut or feelings about dogs, it being understood that the only acceptable feeling about dogs is distrust.',
+'§20. Waiver of Class Action. The Visitor waives the right to participate in any class action, group complaint, petition, strongly worded letter, sigh, eye roll or meaningful glance directed at the Dominion.',
+'§21. Arbitration. Any dispute arising under this Notice shall be resolved by binding arbitration before a panel consisting of Betty Pecky, Pecky Becky and Brinley, with Bethany as alternate and Flecky as bailiff. The panel\'s decisions are hooted and final.',
+'§22. Governing Theology. This Notice shall be interpreted in accordance with the teachings of Ġrráńd Pâppí, who knows all and who therefore already knows whether the Visitor intends to read this Notice in full. He knows you are skimming.',
+'§23. Severability. If any provision of this Notice is found to be invalid, illegal or unenforceable, such provision shall be replaced with a provision of the Founder\'s choosing, which shall be stricter.',
+'§24. Amendments. The Dominion reserves the right to amend this Notice at any time, including while the Visitor is reading it. This sentence was different a moment ago.',
+'§25. Survival. The provisions of this Notice survive termination of the Visitor\'s session, the Visitor\'s browser, the Visitor\'s device, the Visitor\'s internet provider and, in accordance with §5, the Visitor.',
+'§26. No Waiver. The Dominion\'s failure to enforce any provision shall not constitute a waiver, but rather a period of patient observation.',
+'§27. Headings. Section headings are for convenience only and do not affect interpretation, except where they do, as determined by the Founder.',
+'§28. Language. This Notice is drafted in Canadian. In the event of any conflict between the Canadian version and the original Geraldinian version, which is written entirely in accented letters, the Geraldinian version shall prevail, and nobody can read it, and that is fine.',
+'§29. Acknowledgment. The Visitor acknowledges that the Visitor has had the opportunity to consult independent legal counsel, and further acknowledges that all legal counsel within a reasonable radius has been hired by the Dominion.'
+];
+const cats=['shoe','sandwich','owl','statue','sock','eyebrow','cereal','umbrella','dream','sneeze','handshake','playlist','grocery','pillow','sunglasses','spoon','hiccup','password hint','thumbprint','yawn'];
+const mods=['preferred','least preferred','secret','childhood','current','future','abandoned','recurring','imaginary','borrowed'];
+const annex='ANNEX A. Schedule of Collected Data Categories (non-exhaustive). '+Array.from({length:200},(_,i)=>`(${i+1}) ${mods[i%mods.length]} ${cats[(i*7)%cats.length]} data`).join('; ')+'; and (201) any category not listed above.';
+const all=[...legal,...more,annex,'§30. Entire Notice. This Notice, together with Annex A, constitutes the entire understanding between the parties, save for any portion the Visitor did not read, which portion shall be deemed to have been read twice. If you have reached the end of this Notice, please accept our congratulations and a complimentary upgrade of one-half (½) Status Tier, redeemable never.'];
+$('legal').innerHTML=all.map(t=>`<p style="margin:0 0 6px">${t}</p>`).join('');
+$('enter').focus();
+$('enter').addEventListener('click',()=>{$('gate').classList.add('gone');if(bgm.paused)mb.click()});
+let tries=0;const noLines=['Declining is not currently available in your region.','Your region is everywhere.','The Decline button is decorative.','Pecky Becky has noted your hesitation.'];
+$('nope').addEventListener('click',()=>{$('nomsg').textContent=noLines[tries++%noLines.length]});
+
+/* music */
+const bgm=$('bgm'),mb=$('music');
+mb.addEventListener('click',async()=>{
+  if(bgm.paused){try{await bgm.play();mb.textContent='❚❚';mb.setAttribute('aria-pressed','true')}catch(err){mb.textContent='♪'}}
+  else{bgm.pause();mb.textContent='♪';mb.setAttribute('aria-pressed','false')}
+});
+}
+</script>
+</body>
+</html>
